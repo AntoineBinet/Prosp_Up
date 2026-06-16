@@ -269,7 +269,7 @@ def _require_auth():
     if request.method == "OPTIONS":
         return
 
-    allowed = ('/login', '/static/', '/favicon.ico', '/api/auth/')
+    allowed = ('/login', '/mentions-legales', '/confidentialite', '/static/', '/favicon.ico', '/api/auth/')
     if any(request.path.startswith(p) for p in allowed):
         return
 
@@ -353,6 +353,16 @@ def page_login():
     if session.get('user_id'):
         return redirect('/dashboard')
     return send_from_directory(APP_DIR, "login.html")
+
+@app.get("/mentions-legales")
+def page_mentions_legales():
+    # Page légale publique (éditeur, hébergeur) — accessible sans connexion.
+    return send_from_directory(APP_DIR, "mentions-legales.html")
+
+@app.get("/confidentialite")
+def page_confidentialite():
+    # Politique de confidentialité publique (RGPD) — accessible sans connexion.
+    return send_from_directory(APP_DIR, "confidentialite.html")
 
 # v23.4: Simple in-memory rate limiter for login (IP-based)
 _login_attempts: Dict[str, List[float]] = {}
